@@ -133,7 +133,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   .label{transform:none;padding:0 20px 44px;gap:8px}
   .pm .label{padding-left:20px}
   .name{font-size:23px}
-  .pm .art img{object-position:50% 24%}
+  .pm .art img{object-position:50% 13%}
   .ps .art img{object-position:50% 9%}
   .panel::after{height:170px}
   .pp .duo{inset:14px 0 auto;height:320px;object-position:85% 0}
