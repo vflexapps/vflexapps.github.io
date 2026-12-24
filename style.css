@@ -1,0 +1,142 @@
+@font-face{font-family:Michroma;src:url(fonts/Michroma-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Exo 2";src:url(fonts/Exo2-300.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Khand;src:url(fonts/Khand-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Mukta;src:url(fonts/Mukta-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-600.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{--space:#05070c;--ink:#e8edf5;--soft:#a9b4c5;--cyan:#3fe0ff;--lean:9deg}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--space);color:var(--ink);font:400 18px/1.6 "Exo 2",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--cyan);outline-offset:4px;border-radius:4px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;z-index:9;padding:10px 16px;background:#fff;color:#000}
+.skip:focus{left:8px}
+
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 17px/1 Michroma,sans-serif;letter-spacing:.06em}
+.brand img{width:42px;height:42px}
+.toplink{text-decoration:none;color:var(--soft);padding:10px 0}
+.toplink:hover{color:var(--ink)}
+
+/* Hero: three leaning panels, cut at the angle of the V in the logo */
+.hero{overflow:hidden;padding-bottom:72px}
+h1{margin:26px 20px 34px;text-align:center;font:400 clamp(25px,5.2vw,64px)/1.15 Michroma,sans-serif;text-wrap:balance}
+.panels{display:flex;gap:12px;height:clamp(420px,58vh,620px);margin:0 -70px}
+.panel{position:relative;flex:1 1 0;overflow:hidden;transform:skewX(calc(var(--lean) * -1));text-decoration:none;color:#fff;background:#12151d;transition:flex-grow .5s cubic-bezier(.2,.7,.2,1);animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+.panel:nth-child(2){animation-delay:.1s}
+.panel:nth-child(3){animation-delay:.2s}
+.panel:hover,.panel:focus-visible{flex-grow:1.28}
+.panels .panel:focus-visible{outline-offset:-6px}
+.art{position:absolute;inset:0 -60px;transform:skewX(var(--lean))}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.pm .art img{object-position:50% 30%}
+.ps .art img{object-position:50% 22%}
+.pp .city{object-position:40% 60%}
+.pp .duo{object-fit:contain;object-position:50% 100%;inset:auto 0 -8% 0;height:94%}
+.panel::after{content:"";position:absolute;inset:auto 0 0;height:210px;background:linear-gradient(transparent,#05070ce0 70%)}
+.label{position:absolute;z-index:1;inset:auto 0 0;padding:0 34px 26px 74px;transform:skewX(var(--lean));transform-origin:bottom;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.pm .label{padding-left:172px}
+.name{font-weight:700;font-size:clamp(20px,2vw,28px);line-height:1.15}
+.status{padding:5px 13px 6px;border-radius:7px;font-weight:600;font-size:16px;line-height:1.2;white-space:nowrap;background:#ffffff2e}
+.status.live{background:var(--cyan);color:#04222b}
+@keyframes rise{from{opacity:0;transform:skewX(calc(var(--lean) * -1)) translateY(60px)}}
+
+/* Games */
+.game{position:relative;isolation:isolate;overflow:hidden;padding-bottom:104px}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:center;min-height:660px;padding-top:72px}
+.game h2{margin:0 0 20px}
+.game p{margin:0 0 16px;max-width:46ch}
+.lead{font-size:23px;line-height:1.42;text-wrap:balance}
+.small{font-size:16px}
+.nb{white-space:nowrap}
+.btn{display:inline-block;padding:16px 28px;border-radius:14px;font:600 18px/1.3 Poppins,sans-serif;text-decoration:none}
+.act{margin:26px 0 18px}
+.game .soon{display:inline-block;margin:12px 0 0;padding:12px 22px;border-radius:12px;font-weight:700}
+.screens{display:grid;grid-template-columns:repeat(3,minmax(0,250px));justify-content:center;gap:34px;margin-block:26px 0;padding:0;list-style:none}
+.screens img{width:100%;height:auto;border-radius:26px;border:5px solid var(--frame);box-shadow:0 22px 50px var(--shade)}
+.screens li:nth-child(2){transform:translateY(34px)}
+
+.millionaire{--frame:#fffaf0;--shade:#3a2d2240;background:#f7eedd;color:#3a2d22}
+.millionaire::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:760px;background:linear-gradient(#f7eedd00 55%,#f7eedd),linear-gradient(90deg,#f7eeddf5 20%,#f7eedd99 55%,#f7eedd33),url(img/street.webp) 50% 60%/cover}
+.millionaire h2 img{width:min(440px,100%);height:auto;margin-left:-6px}
+.millionaire .lead{font-family:Poppins,sans-serif;font-weight:600;font-size:22px}
+.millionaire p{color:#54432f}
+.millionaire .lead{color:#3a2d22}
+.millionaire .btn{background:#3b6646;color:#fff;box-shadow:0 8px 20px #3b664640}
+.millionaire .btn:hover{background:#2f5439}
+.millionaire .cast{width:112%;max-width:none;height:auto;align-self:end}
+
+.politician{--frame:#2c2f36;--shade:#000a;background:#0c0e11;color:#ece5d6}
+.politician::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:800px;background:linear-gradient(#0c0e1100 60%,#0c0e11 96%),linear-gradient(270deg,#0c0e11e6 18%,#0c0e1100 70%),url(img/politician-city.svg) 50% 75%/cover}
+.politician .copy{order:2}
+.politician h2{font:700 clamp(58px,7.6vw,104px)/.84 Khand,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.politician h2 em{display:block;margin-top:12px;font-style:normal;font-size:.42em;letter-spacing:.3em;color:#e0483c}
+.politician p{color:#c3bcae}
+.politician .lead{color:#ece5d6;font-weight:600}
+.politician .soon{background:#c2352b;color:#fff;border-radius:3px}
+.politician .cast{width:100%;height:auto;align-self:end;mask-image:linear-gradient(#000 82%,transparent)}
+.politician .screens img{border-radius:18px}
+
+.popstar{--frame:#f0e4f8;--shade:#0a0214b3;background:linear-gradient(#1b0a2c,#4a1260 48%,#a11a62);color:#fff}
+.popstar::before{content:"";position:absolute;z-index:-1;inset:-10% 0 auto;height:900px;background:conic-gradient(from 160deg at 22% 0,transparent 0 6deg,#ff5fb033 9deg 17deg,transparent 21deg 34deg,#3fd8e02e 38deg 45deg,transparent 49deg);mask-image:linear-gradient(#000,transparent);transform-origin:22% 0;animation:sweep 9s ease-in-out infinite alternate}
+.popstar h2{font:700 clamp(54px,7.4vw,100px)/.95 Mukta,sans-serif;text-transform:uppercase}
+.popstar h2::first-line{color:#fff}
+.popstar p{color:#e7d3ee}
+.popstar .lead{color:#ffb3d9;font-weight:600}
+.popstar .soon{background:#ff5fa8;color:#2a0620;border-radius:99px}
+.popstar .stage{padding-top:0}
+.popstar .cast{align-self:start;margin-right:-60px;mask-image:linear-gradient(90deg,transparent,#000 24% 82%,transparent),linear-gradient(#000 74%,transparent 97%);mask-composite:intersect}
+.popstar .cast img{width:100%;height:auto}
+.popstar .screens{margin-top:-10px}
+@keyframes sweep{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}
+
+.contact{padding:92px 20px;text-align:center;background:radial-gradient(50% 90% at 50% 100%,#0c3a50,transparent)}
+.contact img{margin:0 auto 18px}
+.contact h2{margin:0;font:400 clamp(24px,4vw,38px)/1.2 Michroma,sans-serif}
+.contact p{margin:12px 0 16px;color:var(--soft)}
+.contact a{color:var(--cyan);font-size:clamp(19px,4vw,25px);font-weight:600}
+footer{border-top:1px solid #1b2330;padding:24px 0;color:var(--soft);font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+@media (max-width:860px){
+  .panels{height:460px}
+  .pm .art img{object-position:42% 30%}
+  .pm .label{padding-left:140px}
+  .stage{grid-template-columns:minmax(0,1fr);gap:20px;min-height:0;padding-top:64px}
+  .politician .copy{order:0}
+  .millionaire .cast{width:108%;margin-left:-4%}
+  .millionaire::before{background:linear-gradient(#f7eeddd9 35%,#f7eedd59 75%,#f7eedd),url(img/street.webp) 50% 60%/cover}
+  .popstar .stage{padding-top:64px}
+  .popstar .cast{margin:0 -20px}
+  .politician::before{background:linear-gradient(#0c0e11b3,#0c0e1166 60%,#0c0e11 96%),url(img/politician-city.svg) 50% 75%/cover}
+}
+@media (max-width:640px){
+  /* the panels turn into bands, cut on the same lean */
+  .hero{padding-bottom:40px}
+  h1{margin:14px 20px 22px}
+  .panels{flex-direction:column;height:auto;gap:0;margin:0}
+  .panel{flex:none;height:270px;transform:none;clip-path:polygon(0 34px,100% 0,100% calc(100% - 34px),0 100%);margin-top:-24px;animation-name:rise-flat}
+  .panel:first-child{margin-top:0}
+  .art{inset:0;transform:none}
+  .label{transform:none;padding:0 20px 44px;gap:8px}
+  .pm .label{padding-left:20px}
+  .name{font-size:23px}
+  .pm .art img{object-position:50% 24%}
+  .ps .art img{object-position:50% 9%}
+  .panel::after{height:170px}
+  .pp .duo{inset:14px 0 auto;height:320px;object-position:85% 0}
+  .screens{display:flex;justify-content:flex-start;width:100%;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 44px;scrollbar-width:none}
+  .screens li{flex:0 0 min(62%,250px);scroll-snap-align:center}
+  .screens li:nth-child(2){transform:none}
+  .game{padding-bottom:36px}
+  .lead{font-size:21px}
+  .btn{display:block;text-align:center}
+}
+@keyframes rise-flat{from{opacity:0;transform:translateY(40px)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,::before{animation:none!important;transition:none!important}
+}
