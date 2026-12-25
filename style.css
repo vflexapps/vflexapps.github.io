@@ -156,8 +156,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   .screens li:nth-child(2),.screens.four li:nth-child(even){transform:none}
   .trailer{padding:20px 0 30px}
   .video{border-radius:16px}
-  .play{gap:6px;padding:7px 14px 7px 9px;font-size:15px}
-  .play svg{width:22px;height:22px}
+  .play{gap:0;padding:9px;font-size:0}
+  .play svg{width:24px;height:24px}
   .game{padding-bottom:36px}
   .lead{font-size:21px}
   .btn{display:block;text-align:center}
