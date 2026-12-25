@@ -196,7 +196,7 @@
 
     function posed() { // one quiet picture for visitors who turn motion off
       bursts = [];
-      if (fireworks) {
+      if (fireworks && w > 640) { // on a phone the still sparks would sit on the words
         for (const [x, y] of [[.17, .2], [.84, .26]]) burst(x * w, y * Math.min(h, 620));
         next = 9;
         for (let i = 0; i < 26; i++) step(1 / 30);

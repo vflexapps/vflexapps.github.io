@@ -29,7 +29,7 @@
   if (season === 'off') return;
   document.documentElement.dataset.season = season;
   const s = document.createElement('script');
-  s.src = 'season.js?v=1';
+  s.src = 'season.js?v=2';
   s.async = false;
   addEventListener('DOMContentLoaded', () => document.body.append(s));
 })();
