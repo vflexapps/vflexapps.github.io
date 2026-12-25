@@ -17,6 +17,23 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Michroma-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="season.css?v=1">
+<script>
+// Holiday theme, by the visitor's own date. From 7 January 2027 none of it shows.
+// To preview, add ?season=christmas, ?season=wishes, ?season=newyear or ?season=off to the address.
+(() => {
+  const now = new Date(), before = (y, m, d) => now < new Date(y, m - 1, d);
+  const asked = new URLSearchParams(location.search).get('season');
+  const season = ['christmas', 'wishes', 'newyear', 'off'].includes(asked) ? asked
+    : before(2026, 12, 1) ? 'off' : before(2026, 12, 27) ? 'christmas' : before(2027, 1, 1) ? 'wishes' : before(2027, 1, 7) ? 'newyear' : 'off';
+  if (season === 'off') return;
+  document.documentElement.dataset.season = season;
+  const s = document.createElement('script');
+  s.src = 'season.js?v=1';
+  s.async = false;
+  addEventListener('DOMContentLoaded', () => document.body.append(s));
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#millionaire">Skip to the games</a>
@@ -27,6 +44,7 @@
 
 <main>
   <section class="hero" aria-labelledby="tagline">
+    <p class="greeting"><span class="on-christmas">Merry Christmas from VFlex Apps</span><span class="on-wishes">Wishing you a happy new year</span><span class="on-newyear">Happy New Year 2027</span></p>
     <h1 id="tagline">Play big. Dream bigger.</h1>
     <nav class="panels" aria-label="Our games">
       <a class="panel pm" href="#millionaire">
