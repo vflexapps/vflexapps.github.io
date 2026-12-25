@@ -16,7 +16,7 @@
 <link rel="icon" href="img/vflex-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/Michroma-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#millionaire">Skip to the games</a>
@@ -56,6 +56,12 @@
         <p class="small">Free on Android, in English and Hindi. Contains ads and <span class="nb">in-app purchases</span>.</p>
       </div>
       <img class="cast" src="img/cast-millionaire.webp?v=4" alt="A man in a navy suit and a woman in a silk sari holding hands beside a red supercar" width="1240" height="930">
+    </div>
+    <div class="trailer wrap">
+      <a class="video" href="https://www.youtube.com/watch?v=gftE8Ba0waw" data-video="gftE8Ba0waw">
+        <img loading="lazy" src="img/trailer.webp" alt="" width="1280" height="720">
+        <span class="play"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M7 4.500v15l12.500-7.500Z"/></svg>Watch the trailer</span>
+      </a>
     </div>
     <ul class="screens four wrap">
       <li><img loading="lazy" src="img/g1.webp" alt="Dream Big: the hero beside a green motorbike, with the family loan to pay off" width="594" height="1056"></li>
@@ -117,5 +123,21 @@
     <a href="/privacy.html">Privacy policy</a>
   </div>
 </footer>
+<script>
+// The YouTube player loads only after a tap, so visitors who don't watch aren't tracked by it.
+document.querySelectorAll('.video').forEach(a => a.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  const f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.video + '?autoplay=1&rel=0';
+  f.title = 'Millionaire Dreams India trailer';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.allowFullscreen = true;
+  f.className = 'video';
+  a.replaceWith(f);
+  f.focus();
+}));
+</script>
 </body>
 </html>

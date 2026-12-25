@@ -67,7 +67,7 @@ h1{margin:26px 20px 34px;text-align:center;font:400 clamp(25px,5.2vw,64px)/1.15 
 .video{position:relative;display:block;width:min(980px,100%);aspect-ratio:16/9;margin:0 auto;border:0;border-radius:24px;overflow:hidden;background:#3a2d22;box-shadow:0 22px 50px #3a2d2240}
 .video img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .video:hover img{transform:scale(1.03)}
-.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:16px 28px 16px 22px;border-radius:99px;background:#fffaf0;color:#3a2d22;font:600 19px/1.2 Poppins,sans-serif;white-space:nowrap;box-shadow:0 10px 30px #0006}
+.play{position:absolute;left:50%;top:41.5%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:16px 28px 16px 22px;border-radius:99px;background:#fffaf0;color:#3a2d22;font:600 19px/1.2 Poppins,sans-serif;white-space:nowrap;box-shadow:0 10px 30px #0006}
 
 .millionaire{--frame:#fffaf0;--shade:#3a2d2240;background:#f7eedd;color:#3a2d22}
 .millionaire::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:760px;background:linear-gradient(#f7eedd00 55%,#f7eedd),linear-gradient(90deg,#f7eeddf5 20%,#f7eedd99 55%,#f7eedd33),url(img/street.webp) 50% 60%/cover}
@@ -156,7 +156,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   .screens li:nth-child(2),.screens.four li:nth-child(even){transform:none}
   .trailer{padding:20px 0 30px}
   .video{border-radius:16px}
-  .play{padding:12px 20px 12px 15px;font-size:17px}
+  .play{gap:6px;padding:7px 14px 7px 9px;font-size:15px}
+  .play svg{width:22px;height:22px}
   .game{padding-bottom:36px}
   .lead{font-size:21px}
   .btn{display:block;text-align:center}
